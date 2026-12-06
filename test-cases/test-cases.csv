@@ -1,36 +1,37 @@
-TC_ID,Module,Test Scenario,Test Steps,Expected Result,Priority,Test Type
-TC001,Homepage,Verify homepage loads,Open the application homepage,Homepage loads successfully,High,Functional
-TC002,Homepage,Verify website title and branding,Open homepage and inspect branding,Shady Meadows B&B branding is displayed,Medium,UI
-TC003,Homepage,Verify room listing,Open homepage and navigate to Our Rooms,Available room cards are displayed,High,Functional
-TC004,Homepage,Verify room prices,Inspect displayed room prices,Single £100 Double £150 Suite £225 are displayed,High,Functional
-TC005,Homepage,Verify room features,Inspect each room card,Room features match the displayed room information,Medium,Functional
-TC006,Homepage,Verify availability date selection,Select check-in and checkout dates,Room availability updates,High,Functional
-TC007,Homepage,Verify different date availability,Change dates from Dec 8–11 to Dec 9–11 2026,Availability request uses updated dates,High,Integration
-TC008,Homepage,Verify contact information,Inspect contact section,Address phone and email are displayed,Medium,UI
-TC009,Contact,Verify contact form fields,Open contact section,Name Email Phone Subject Message fields are displayed,Medium,UI
-TC010,Contact,Verify empty contact form validation,Submit contact form without values,Required field validation is displayed,High,Negative
-TC011,Rooms,Open Single Room details,Click Book Now for Single,Single Room details page opens,High,Functional
-TC012,Rooms,Open Double Room details,Click Book Now for Double,Double Room details page opens,High,Functional
-TC013,Rooms,Open Suite details,Click Book Now for Suite,Suite details page opens,High,Functional
-TC014,Rooms,Verify room details,Inspect room description and features,Details match selected room,High,Functional
-TC015,Rooms,Verify room price summary,Inspect price summary for Dec 8–11,Subtotal £300 cleaning £25 service £15 total £340 for Single,High,Functional
-TC016,Booking,Verify Reserve button,Open room details and click Reserve,Guest details form is displayed,High,Functional
-TC017,Booking,Verify empty guest form validation,Click Reserve without guest details,Validation messages are displayed,High,Negative
-TC018,Booking,Verify first name validation,Enter invalid first name,Invalid value is rejected,Medium,Negative
-TC019,Booking,Verify last name validation,Leave last name empty and submit,Required validation is displayed,High,Negative
-TC020,Booking,Verify email validation,Enter invalid email format,Invalid email is rejected,High,Negative
-TC021,Booking,Verify phone validation,Enter invalid phone value,Invalid phone is rejected,High,Negative
-TC022,Booking,Verify valid booking flow,Enter valid guest details and complete booking,Booking confirmation is displayed,High,Integration
-TC023,Booking,Verify booking confirmation dates,Complete booking and inspect confirmation,Correct booking dates are displayed,High,Functional
-TC024,Booking,Verify cancellation control,Open reservation form and inspect Cancel,Cancel control is available,Medium,Functional
-TC025,Admin,Verify admin login page,Click Admin panel,Login page is displayed,High,Functional
-TC026,Admin,Verify invalid login,Enter invalid username and password,Invalid credentials message is displayed,High,Negative
-TC027,Admin,Verify blank login,Submit login with blank fields,Login is rejected,High,Negative
-TC028,Admin,Verify valid demo login,Enter demo credentials admin/password,Admin dashboard opens,High,Functional
-TC029,Admin,Verify room inventory,Open Rooms in admin dashboard,Room inventory is displayed,High,Functional
-TC030,Admin,Verify room creation form,Inspect room creation fields,Room type accessibility and features can be selected,Medium,UI
-TC031,Admin,Verify report page,Open Report,Booking calendar is displayed,High,Functional
-TC032,Admin,Verify branding settings,Open Branding,Branding and contact configuration fields are displayed,Medium,Functional
-TC033,Admin,Verify messages page,Open Messages,Message list is displayed,High,Functional
-TC034,Admin,Verify message details,Open a message,Message sender subject and content are displayed,Medium,Functional
-TC035,Admin,Verify logout,Click Logout,User is returned to public homepage,High,Functional
+
+TC_ID,Module,Test Scenario,Preconditions,Test Steps,Test Data,Expected Result,Priority,Test Type,Layer,Automate First,Automation Rationale
+TC001,Homepage,Verify homepage loads,Application is reachable,Open the application homepage,None,Homepage loads successfully without an error,P1,Positive,UI,Yes,Core page availability is important for every user
+TC002,Homepage,Verify browser compatibility,Application is reachable,Open homepage in supported browsers,Chrome and Firefox,Homepage content and core navigation render consistently in both browsers,P2,Positive,Non-functional,No,Browser compatibility is best checked periodically across supported browsers
+TC003,Homepage,Verify room listing,Application is reachable,Open homepage and navigate to Our Rooms,None,Available room cards are displayed,P1,Positive,Functional,Yes,Room listing is a critical customer journey
+TC004,Homepage,Verify room prices,Room listing is available,Inspect displayed room prices,Displayed room prices,Prices are visible and consistent with room details,P1,Positive,Functional,Yes,Price accuracy affects booking decisions
+TC005,Homepage,Verify room features,Room listing is available,Inspect each room card,Displayed room features,Room features match the displayed room information,P2,Positive,UI,No,Visual content consistency benefits from manual review
+TC006,Homepage,Verify availability date selection,Room listing is available,Select check-in and checkout dates,Valid future dates,Selected dates are accepted and availability is updated,P1,Positive,Functional,Yes,Date selection is a core booking function
+TC007,Homepage,Verify different date availability,Room listing is available,Change dates and inspect the availability request,Check-in 2026-12-09; checkout 2026-12-11,Availability request uses the updated dates,P1,Positive,Integration,Yes,Confirms UI and API use the same selected dates
+TC008,Homepage,Verify contact information,Application homepage is reachable,Inspect contact section,Displayed contact details,Address phone and email are visible,P2,Positive,UI,No,Contact content should be reviewed for accuracy
+TC009,Contact,Verify keyboard accessibility of contact form,Contact form is available,Use Tab and Shift+Tab to navigate fields and controls without a mouse,Keyboard only,All interactive controls are keyboard accessible and focus is visible,P2,Edge,Non-functional,No,Accessibility requires keyboard-based verification
+TC010,Contact,Verify empty contact form validation,Contact form is available,Submit contact form without values,All fields empty,Required field validation is displayed and form is not submitted,P1,Negative,UX,Yes,Validation behavior is repeatable and important
+TC011,Rooms,Open Single Room details,Room listing is available,Click Book Now for Single room,Single room,Single Room details page opens,P1,Positive,Functional,Yes,Core room navigation can be automated
+TC012,Rooms,Open Double Room details,Room listing is available,Click Book Now for Double room,Double room,Double Room details page opens,P1,Positive,Functional,Yes,Core room navigation can be automated
+TC013,Rooms,Open Suite details,Room listing is available,Click Book Now for Suite,Suite,Suite details page opens,P1,Positive,Functional,Yes,Core room navigation can be automated
+TC014,Rooms,Verify room details,Room details page is available,Inspect room description and features,Selected room,Details match the selected room,P2,Positive,Functional,No,Content accuracy requires comparison with expected product data
+TC015,Rooms,Verify room price summary,Room details page is available,Inspect price summary for selected dates,Single room; 2026-12-08 to 2026-12-11,Subtotal and additional charges are calculated correctly and total equals their sum,P1,Positive,Functional,Yes,Price calculation is important and deterministic when test data is controlled
+TC016,Booking,Verify Reserve button,Room details page is available,Open room details and click Reserve,None,Guest details form is displayed,P1,Positive,Functional,Yes,Core booking journey
+TC017,Booking,Verify empty guest form validation,Guest details form is available,Click Reserve without entering guest details,All guest fields empty,Validation messages are displayed and booking is not submitted,P1,Negative,UX,Yes,Prevents incomplete bookings
+TC018,Booking,Verify first name validation,Guest details form is available,Enter invalid first name and submit,First name with unsupported characters,Invalid value is rejected with clear feedback,P2,Negative,Functional,No,Input rules should be checked against product requirements
+TC019,Booking,Verify last name validation,Guest details form is available,Leave last name empty and submit,Last name empty,Required validation is displayed,P1,Negative,UX,Yes,Required field validation is a high-value regression check
+TC020,Booking,Verify email validation,Guest details form is available,Enter invalid email format and submit,guest-invalid-email,Invalid email is rejected with clear feedback,P1,Negative,Functional,Yes,Email validation is repeatable and important
+TC021,Booking,Verify phone validation,Guest details form is available,Enter invalid phone value and submit,Phone value abc,Invalid phone is rejected with clear feedback,P2,Negative,Functional,No,Phone validation rules should be confirmed with product requirements
+TC022,Booking,Verify valid booking flow,Room is available for selected dates,Enter valid guest details and complete booking,Made-up name; test@example.com; valid phone; available dates,Booking confirmation is displayed and booking is created once,P0,Positive,Integration,Yes,End-to-end booking is the highest business priority
+TC023,Booking,Verify booking confirmation dates,Booking has been completed,Inspect booking confirmation,Dates used during booking,Correct booking dates are displayed,P1,Positive,Integration,Yes,Checks agreement between booking input and confirmation
+TC024,Booking,Verify cancellation control,Reservation form is open,Inspect and activate Cancel control,None,Cancel control is available and exits the reservation flow without creating a booking,P2,Positive,UX,No,User recovery behavior benefits from exploratory checks
+TC025,Admin,Verify admin login page,Public homepage is reachable,Click Admin panel,None,Admin login page is displayed,P1,Positive,Functional,No,Admin entry is important but can be checked manually
+TC026,Admin,Verify invalid login,Admin login page is displayed,Enter invalid username and password and submit,Invalid username and password,Login is rejected and an appropriate error message is displayed,P1,Negative,Functional,Yes,Authentication failure is a critical regression case
+TC027,Admin,Verify blank login,Admin login page is displayed,Submit login with blank fields,Blank username and password,Login is rejected and required field feedback is displayed,P1,Negative,UX,Yes,Prevents confusing login behavior
+TC028,Admin,Verify valid demo login,Admin login page is displayed,Enter demo credentials and submit,Demo credentials admin/password,Admin dashboard opens with authorized demo credentials,P1,Positive,Functional,No,Admin access should be verified without exposing credentials in automation
+TC029,Admin,Verify room inventory,Admin is logged in,Open Rooms in admin dashboard,None,Room inventory is displayed,P1,Positive,Functional,No,Admin inventory is a key operational function
+TC030,Admin,Verify room creation form,Admin is logged in,Inspect room creation fields,None,Room type accessibility and features can be selected,P2,Positive,UI,No,Form layout and field usability benefit from manual review
+TC031,Admin,Verify report page,Admin is logged in,Open Report,None,Booking calendar or report view is displayed,P2,Positive,Functional,No,Report content should be checked against booking data
+TC032,Admin,Verify branding settings,Admin is logged in,Open Branding,None,Branding and contact configuration fields are displayed,P2,Positive,UI,No,Visual settings are suitable for manual review
+TC033,Admin,Verify messages page,Admin is logged in,Open Messages,None,Message list is displayed,P1,Positive,Functional,No,Important admin workflow
+TC034,Admin,Verify message details,At least one message exists,Open a message,Existing test message,Message sender subject and content are displayed correctly,P2,Positive,Functional,No,Requires controlled message test data
+TC035,Admin,Verify admin session protection after logout,Admin is logged in,Log out and attempt to revisit the admin page,Valid demo session,Protected admin content is not accessible after logout,P1,Negative,Non-functional,No,Verifies session security and access protection
