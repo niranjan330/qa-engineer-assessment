@@ -1,0 +1,36 @@
+TC_ID,Module,Test Scenario,Test Steps,Expected Result,Priority,Test Type
+TC001,Homepage,Verify homepage loads,Open the application homepage,Homepage loads successfully,High,Functional
+TC002,Homepage,Verify website title and branding,Open homepage and inspect branding,Shady Meadows B&B branding is displayed,Medium,UI
+TC003,Homepage,Verify room listing,Open homepage and navigate to Our Rooms,Available room cards are displayed,High,Functional
+TC004,Homepage,Verify room prices,Inspect displayed room prices,Single £100 Double £150 Suite £225 are displayed,High,Functional
+TC005,Homepage,Verify room features,Inspect each room card,Room features match the displayed room information,Medium,Functional
+TC006,Homepage,Verify availability date selection,Select check-in and checkout dates,Room availability updates,High,Functional
+TC007,Homepage,Verify different date availability,Change dates from Dec 8–11 to Dec 9–11 2026,Availability request uses updated dates,High,Integration
+TC008,Homepage,Verify contact information,Inspect contact section,Address phone and email are displayed,Medium,UI
+TC009,Contact,Verify contact form fields,Open contact section,Name Email Phone Subject Message fields are displayed,Medium,UI
+TC010,Contact,Verify empty contact form validation,Submit contact form without values,Required field validation is displayed,High,Negative
+TC011,Rooms,Open Single Room details,Click Book Now for Single,Single Room details page opens,High,Functional
+TC012,Rooms,Open Double Room details,Click Book Now for Double,Double Room details page opens,High,Functional
+TC013,Rooms,Open Suite details,Click Book Now for Suite,Suite details page opens,High,Functional
+TC014,Rooms,Verify room details,Inspect room description and features,Details match selected room,High,Functional
+TC015,Rooms,Verify room price summary,Inspect price summary for Dec 8–11,Subtotal £300 cleaning £25 service £15 total £340 for Single,High,Functional
+TC016,Booking,Verify Reserve button,Open room details and click Reserve,Guest details form is displayed,High,Functional
+TC017,Booking,Verify empty guest form validation,Click Reserve without guest details,Validation messages are displayed,High,Negative
+TC018,Booking,Verify first name validation,Enter invalid first name,Invalid value is rejected,Medium,Negative
+TC019,Booking,Verify last name validation,Leave last name empty and submit,Required validation is displayed,High,Negative
+TC020,Booking,Verify email validation,Enter invalid email format,Invalid email is rejected,High,Negative
+TC021,Booking,Verify phone validation,Enter invalid phone value,Invalid phone is rejected,High,Negative
+TC022,Booking,Verify valid booking flow,Enter valid guest details and complete booking,Booking confirmation is displayed,High,Integration
+TC023,Booking,Verify booking confirmation dates,Complete booking and inspect confirmation,Correct booking dates are displayed,High,Functional
+TC024,Booking,Verify cancellation control,Open reservation form and inspect Cancel,Cancel control is available,Medium,Functional
+TC025,Admin,Verify admin login page,Click Admin panel,Login page is displayed,High,Functional
+TC026,Admin,Verify invalid login,Enter invalid username and password,Invalid credentials message is displayed,High,Negative
+TC027,Admin,Verify blank login,Submit login with blank fields,Login is rejected,High,Negative
+TC028,Admin,Verify valid demo login,Enter demo credentials admin/password,Admin dashboard opens,High,Functional
+TC029,Admin,Verify room inventory,Open Rooms in admin dashboard,Room inventory is displayed,High,Functional
+TC030,Admin,Verify room creation form,Inspect room creation fields,Room type accessibility and features can be selected,Medium,UI
+TC031,Admin,Verify report page,Open Report,Booking calendar is displayed,High,Functional
+TC032,Admin,Verify branding settings,Open Branding,Branding and contact configuration fields are displayed,Medium,Functional
+TC033,Admin,Verify messages page,Open Messages,Message list is displayed,High,Functional
+TC034,Admin,Verify message details,Open a message,Message sender subject and content are displayed,Medium,Functional
+TC035,Admin,Verify logout,Click Logout,User is returned to public homepage,High,Functional
