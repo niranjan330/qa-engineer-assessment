@@ -4,9 +4,9 @@
 
 This repository contains QA assessment work for the Shady Meadows B&B booking application.
 
-Application: https://automationintesting.online
+**Application:** https://automationintesting.online
 
-The assessment covers manual testing, test case design, exploratory testing, API observations, database verification planning, bug reporting, and test strategy.
+The assessment work covers manual testing, test case design, exploratory testing, API testing, SQL verification, bug reporting, and test strategy.
 
 ## Project Structure
 
@@ -18,9 +18,10 @@ qa-engineer-assessment/
 ├── test-cases/
 │   └── test-cases.csv
 ├── api/
-│   └── api-test-log.md
+│   ├── api-test-log.md
+│   └── Restful Booker API Testing.postman_collection.json
 ├── sql/
-│   └── booking-verification.sql
+│   └── queries.sql
 ├── evidence/
 └── automation/
 ```
@@ -33,20 +34,21 @@ qa-engineer-assessment/
 - Booking form validation
 - Booking confirmation
 - Admin login and dashboard
-- Room inventory
-- Booking reports
+- Room inventory and booking reports
 - Branding and messages
 - Browser-observed API requests
-- Database verification planning
+- Restful Booker API testing
+- PostgreSQL query preparation and data verification
 
 ## Tools Used
 
 - Google Chrome
 - Chrome Developer Tools – Network
 - Visual Studio Code
-- PostgreSQL query scripts
-- CSV test case documentation
-- Markdown documentation
+- Postman
+- PostgreSQL / DB Fiddle
+- Git and GitHub
+- CSV and Markdown documentation
 
 ## Key Deliverables
 
@@ -56,18 +58,30 @@ qa-engineer-assessment/
 | Bug and observation report | `report/bug-reports.md` |
 | Test cases | `test-cases/test-cases.csv` |
 | API test log | `api/api-test-log.md` |
-| SQL verification script | `sql/booking-verification.sql` |
+| Postman collection | `api/Restful Booker API Testing.postman_collection.json` |
+| SQL queries | `sql/queries.sql` |
 
 ## Execution Status and Limitations
 
 - Manual exploration was performed on the public demo application.
 - Browser API requests were observed and documented.
-- The documented test cases are not all executed.
-- API chaining and the full 15-request API test requirement remain incomplete.
-- PostgreSQL database access was not established; SQL queries are provided as schema-inspection and verification templates.
+- Test scenarios were documented in the test-case CSV.
+- Restful Booker API requests and a chained booking flow were tested in Postman.
+- SQL verification queries were prepared, but database execution and the full data audit still require completion.
+- The full 15-request API coverage and documentation comparison require further verification.
 - Observations are distinguished from confirmed defects.
-- Automated test execution and supporting evidence should be added when available.
+- Assessment evidence and automated test coverage require further completion.
+
+## Evidence and Walkthrough
+
+Evidence files and the walkthrough video should be added here when available.
+
+**Walkthrough video:** Not yet available.
+
+## AI Tool Usage
+
+AI tools were used to assist with documentation, test case organization, and SQL/API test preparation. Suggested content was reviewed and checked against the assessment requirements and observed application behaviour. Findings are not presented as confirmed unless supported by testing evidence.
 
 ## Conclusion
 
-This repository documents the testing approach, observed application behaviour, test scenarios, and proposed verification activities for the Shady Meadows B&B application. Outstanding assessment requirements are identified transparently rather than represented as completed.
+This repository documents the QA approach, test scenarios, observed application behaviour, API test work, and SQL verification preparation for the Shady Meadows B&B application. Remaining assessment activities are identified transparently.
